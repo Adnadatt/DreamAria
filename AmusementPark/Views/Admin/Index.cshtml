@@ -1,0 +1,378 @@
+﻿@model IEnumerable<AmusementPark.Models.JobAppInfo>
+@using System.Web.Mvc.Html
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<style>
+    .bg-secondary {
+        background-color: #FFCD70 !important;
+    }
+</style>
+
+<div class="container-fluid">
+    <!--  Applicant Data -->
+    <div class="row">
+        <div class="col-lg-8 d-flex align-items-strech">
+            <div class="card w-100">
+                <div class="card-body">
+                    <!-- Applicant Breakdown -->
+                    <div class="d-sm-flex d-block align-items-center justify-content-between mb-9">
+                        <div class="mb-3 mb-sm-0">
+                            <h5 class="card-title fw-semibold">Applicant Breakdown</h5>
+                        </div>
+                    </div>
+                    <div id="chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="row">
+                <div class="col-lg-12">
+                    <!-- Open Positions -->
+                    <div class="card overflow-hidden">
+                        <div class="card-body p-4">
+                            <h5 class="card-title mb-9 fw-semibold"> Open Positions for Each Job </h5>
+                            <div class="row align-items-center">
+                                
+                                    <div class="d-flex align-items-center mb-3">
+                                        <span class="me-1 rounded-circle bg-light-success round-20 d-flex align-items-center justify-content-center">
+                                            <i class="ti ti-arrow-up-left text-success"></i>
+                                        </span>
+                                        <p class="text-dark me-1 fs-3 mb-0">+9%</p>
+                                        <p class="fs-3 mb-0">last year</p>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-center">
+                                        <div id="breakup"></div>
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12">
+
+                    <!-- Number of Applicants -->
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row alig n-items-start">
+                                <div class="col-3">
+                                    <div class="d-flex justify-content-center">
+                                        <div class="text-white bg-secondary rounded-circle p-6 d-flex align-items-center justify-content-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round-plus"><path d="M2 21a8 8 0 0 1 13.292-6" /><circle cx="10" cy="8" r="5" /><path d="M19 16v6" /><path d="M22 19h-6" /></svg>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-8">
+                                    <h4 class="fw-semibold mb-3" style="font-size: 50px"> @ViewBag.numApplicants <span style="color: grey; font-size: 20px;">Applicants</span></h4>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+
+        <div class="col-lg-14 d-flex align-items-stretch">
+            <div class="card w-100">
+                <div class="card-body p-4">
+                    <div class="row alig n-items-start">
+                        <div class="col-9"><h2 class="card-title fw-semibold mb-3">Applicants</h2></div>
+                        <div class="" style="float:right; width: 190px">
+                            <div>
+                                <select class="form-select" id="jobFilter" onchange="myFunction()">
+                                    <option value="All">All Job Positions</option>
+                                    <option value="Administrator">Administrator</option>
+                                    <option value="Hair Stylist">Hair Stylist</option>
+                                    <option value="Ride Operator">Ride Operator</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    <div class="table-responsive">
+                        <table class="table text-nowrap mb-0 align-middle">
+                            <thead class="text-dark fs-4">
+                                <tr>
+                                    <th class="border-bottom-0">
+                                        <h6 class="fw-semibold mb-0">Id</h6>
+                                    </th>
+                                    <th class="border-bottom-0">
+                                        <h6 class="fw-semibold mb-0">Name</h6>
+                                    </th>
+                                    <th class="border-bottom-0">
+                                        <h6 class="fw-semibold mb-0">Resume</h6>
+                                    </th>
+                                    <th class="border-bottom-0">
+                                        <h6 class="fw-semibold mb-0">Score</h6>
+                                    </th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @*creates the table of applicants*@
+                                @foreach (var item in Model)
+                                {
+
+
+                                    <tr>
+                                        <td class="border-bottom-0"><h6 class="fw-semibold mb-0">@item.AppID</h6></td>
+                                        <td class="border-bottom-0">
+                                            <h6 class="fw-semibold mb-1">@item.FirstName @item.LastName</h6>
+                                            <span class="fw-normal" name ="position">@item.Position</span>
+                                        </td>
+                                        <td class="border-bottom-0">
+                                            <p class="mb-0 fw-normal">
+                                                @{
+                                                    if (String.IsNullOrEmpty(item.Resume))
+                                                    {
+                                                        <label>N/A</label>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a href="/ResumeFiles/@item.Resume" target="_blank" class="btn btn-primary" style="color: #fff; background-color: #ff9999; border-color: #EC8282; ">Resume</a>
+                                                    }
+                                                }
+
+                                            </p>
+                                        </td>
+
+                                        <td class="border-bottom-0">
+                                            <h6 class="fw-semibold mb-0 fs-4">
+                                                @{
+                                                    var score = item.Score != null ? item.Score : 0;
+                                                }
+                                                @score
+                                            </h6>
+                                        </td>
+                                    </tr>
+
+
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="py-6 px-6 text-center">
+        <p style="text-align:center">&copy; @DateTime.Now.Year by Dream Aria, pictures from Unsplash and various free sources, music from Soundstripe</p>
+    </div>
+</div>
+
+<script src="../assets/libs/jquery/dist/jquery.min.js"></script>
+<script>
+
+   
+
+    function myFunction() {
+        // Get the selected value from the select element
+        var selectedValue = document.getElementById("jobFilter").value;
+        
+        // Get all <span> elements with a name attribute
+        var spans = document.querySelectorAll('span[name]');
+
+        spans.forEach(function (span) {
+            var parentElement = span.parentElement.parentElement; // Capture the parent element
+
+            console.log(span.getAttribute('name') + ': ' + span.innerText);
+
+            if (selectedValue == "All") {
+                // Show all elements if selectedValue is "All"
+                $(parentElement).show();
+            } else {
+                if (selectedValue == span.innerText) {
+                    $(parentElement).show(); // Show the parent element
+                } else {
+                    $(parentElement).hide(); // Hide the parent element
+                }
+            }
+        });
+    }
+
+
+
+
+
+    $(function () {
+        var ct = [];
+        var ps = [];
+        var jobsCount = @Html.Raw(Json.Encode(ViewBag.jobsCount));
+        console.log(JSON.parse(JSON.stringify(jobsCount)));
+        var responseData = JSON.parse(JSON.stringify(jobsCount)).Data;
+        for (var i = 0; i < responseData.length; i++) {
+            var item = responseData[i];
+            ct.push(item.count);
+            ps.push(item.Position);
+            console.log('Count:', item.Position);
+            console.log('Position:', item.count);
+        }
+
+
+        // =====================================
+        // Number of Applicants per Job
+        // =====================================
+        var chart = {
+            series: [
+                { name: "Number of Applicants", data: ct },
+            ],
+
+            chart: {
+                type: "bar",
+                height: 345,
+                offsetX: -15,
+                toolbar: { show: true },
+                foreColor: "#adb0bb",
+                fontFamily: 'inherit',
+                sparkline: { enabled: false },
+            },
+
+
+            colors: ["#A09BE7", "#C1BDEF"],
+
+
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: "35%",
+                    borderRadius: [6],
+                    borderRadiusApplication: 'end',
+                    borderRadiusWhenStacked: 'all'
+                },
+            },
+            markers: { size: 0 },
+
+            dataLabels: {
+                enabled: false,
+            },
+
+
+            legend: {
+                show: false,
+            },
+
+
+            grid: {
+                borderColor: "rgba(0,0,0,0.1)",
+                strokeDashArray: 3,
+                xaxis: {
+                    lines: {
+                        show: false,
+                    },
+                },
+            },
+
+            xaxis: {
+                type: "category",
+                categories: ps,
+                labels: {
+                    style: { cssClass: "grey--text lighten-2--text fill-color" },
+                },
+            },
+
+
+            yaxis: {
+                show: true,
+                min: 0,
+                max: @ViewBag.numApplicants,
+                tickAmount: 4,
+                labels: {
+                    style: {
+                        cssClass: "grey--text lighten-2--text fill-color",
+                    },
+                },
+            },
+            stroke: {
+                show: true,
+                width: 3,
+                lineCap: "butt",
+                colors: ["transparent"],
+            },
+
+
+            tooltip: { theme: "light" },
+
+            responsive: [
+                {
+                    breakpoint: 600,
+                    options: {
+                        plotOptions: {
+                            bar: {
+                                borderRadius: 3,
+                            }
+                        },
+                    }
+                }
+            ]
+
+
+        };
+
+        var chart = new ApexCharts(document.querySelector("#chart"), chart);
+        chart.render();
+
+
+        // =====================================
+        // Open Positions
+        // =====================================
+        var breakup = {
+            color: "#adb5bd",
+            series: [8, 5, 17],
+            labels: ["Administration", "Hair Stylist", "Ride Operator"],
+            chart: {
+                width: 300,
+                type: "donut",
+                fontFamily: "Plus Jakarta Sans', sans-serif",
+                foreColor: "#adb0bb",
+            },
+            plotOptions: {
+                pie: {
+                    startAngle: 0,
+                    endAngle: 360,
+                    donut: {
+                        size: '0%',
+                    },
+                },
+            },
+            stroke: {
+                show: false,
+            },
+
+            dataLabels: {
+                enabled: false,
+            },
+
+            legend: {
+                show: false,
+            },
+            colors: ["#3AC2E4", "#90DDF0", "#B7E8F6"],
+
+            responsive: [
+                {
+                    breakpoint: 991,
+                    options: {
+                        chart: {
+                            width: 150,
+                        },
+                    },
+                },
+            ],
+            tooltip: {
+                theme: "dark",
+                fillSeriesColor: false,
+            },
+        };
+
+        var chart = new ApexCharts(document.querySelector("#breakup"), breakup);
+        chart.render();
+
+        new ApexCharts(document.querySelector("#earning"), earning).render();
+    })
+</script>

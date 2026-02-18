@@ -1,0 +1,157 @@
+﻿
+@{
+    ViewBag.Title = "ApplicationForm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .banner {
+        width: 100%;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        object-fit: cover;
+    }
+
+    body {
+        background-color: floralwhite;
+    }
+    .boxAroundForm {
+        background-color: white;
+        padding-bottom: 4%;
+        box-shadow: 2px 2px 8px 1px grey;
+    }
+    .formcontent {
+        padding-left: 15%;
+    }
+</style>
+<br />
+<div class="boxAroundForm">
+    <div class="banner">
+        <img src="~/pics/fairyland.png" style="width: 100%; height: 100px; object-fit: cover;" />
+    </div>
+
+    <body style="font-family: Georgia">
+        <div class="formcontent">
+            <br />
+            <h2 style="color: #372549"><b>Dream Aria Job Application Form</b></h2>
+            <img src="~/pics/Online resume-rafiki.png" style="width: 30%; position: absolute; padding: 2%; transform: translate(105%); " />
+            <form action="~/home/JobFinApply" method="post" EncType="multipart/form-data" style="padding-left:5%">
+                <h3>Resumé:</h3>
+                <label for="resume">
+                    *Uploading a resumé is encouraged, but not required<br />
+                    *All resumés must be in PDF format<br />
+
+                </label><br />
+                <input type="file" id="file" name="file" style="padding: 5px;">
+
+                <h3>Personal Information</h3>
+
+                <label for="fname" style="color:red">* First Name:</label><br>
+                <input type="text" id="fname" name="fname" style="border-radius: 5px; width: 300px; padding:5px" required><br><br>
+                <label for="preffname">Preferred Name:</label><br>
+                <input type="text" id="preffname" name="preffname" style="border-radius: 5px; width: 300px; padding: 5px"><br><br>
+                <label for="lname" style="color:red">* Last Name:</label><br>
+                <input type="text" id="lname" name="lname" style="border-radius: 5px; width: 300px; padding: 5px" required><br><br>
+                <label for="email" style="color:red">* Email:</label><br>
+                <input type="text" id="email" name="email" placeholder="example@site.com" style="border-radius: 5px; width: 300px; padding: 5px" required><br>
+
+                <h3>Contact Information</h3>
+                <label for="phoneNum" style="color:red">* Phone Number:</label><br />
+                <input type="number" id="phoneNum" name="phoneNum" placeholder="1234567890" style="width: 300px; padding: 5px border-radius: 5px;" /><br /><br>
+                <label for="address" style="color:red">* Address:</label><br>
+                <input type="text" id="address" name="address" style="width: 300px; padding: 5px; border-radius: 5px;" required><br><br>
+                <label for="address2">Address Line 2:</label><br>
+                <input type="text" id="address2" name="address2" style="width: 300px; padding: 5px; border-radius: 5px;"><br><br>
+                <label for="city" style="color:red;border-radius: 5px;">* City:</label><br>
+                <input type="text" id="city" name="city" style="width: 300px; padding: 5px; border-radius: 5px;" required><br><br>
+                <label for="state" style="color:red">* State:</label><br>
+                <input list="state" name="state" placeholder="Please Select an Option" style="width: 300px; padding: 5px; border-radius: 5px;" required />
+                <datalist name="state" id="state">
+                    <option>Alabama</option>
+                    <option>Alaska</option>
+                    <option>Arizona</option>
+                    <option>Arkansas</option>
+                    <option>California</option>
+                    <option>Colorado</option>
+                    <option>Delaware</option>
+                    <option>Florida</option>
+                    <option>Georgia</option>
+                    <option>Hawaii</option>
+                    <option>Idaho</option>
+                    <option>Illinois</option>
+                    <option>Indiana</option>
+                    <option>Iowa</option>
+                    <option>Kansas</option>
+                    <option>Kentucky</option>
+                    <option>Louisiana</option>
+                    <option>Maine</option>
+                    <option>Maryland</option>
+                    <option>Massachusetts</option>
+                    <option>Michigan</option>
+                    <option>Minnesota</option>
+                    <option>Mississippi</option>
+                    <option>Missouri</option>
+                    <option>Montana</option>
+                    <option>Nebraska</option>
+                    <option>Nevada</option>
+                    <option>New Hampshire</option>
+                    <option>New Jersey</option>
+                    <option>New Mexico</option>
+                    <option>New York</option>
+                    <option>North Carolina</option>
+                    <option>North Dakota</option>
+                    <option>Ohio</option>
+                    <option>Oklahoma</option>
+                    <option>Oregon</option>
+                    <option>Pennsylvania</option>
+                    <option>Rhode Island</option>
+                    <option>South Carolina</option>
+                    <option>South Dakota</option>
+                    <option>Tennessee</option>
+                    <option>Texas</option>
+                    <option>Utah</option>
+                    <option>Vermont</option>
+                    <option>Virginia</option>
+                    <option>Washington</option>
+                    <option>West Virginia</option>
+                    <option>Wisconsin</option>
+                    <option>Wyoming</option>
+                </datalist><br /><br />
+                <label for="postalcode" style="color:red">* Postal Code:</label><br>
+                <input type="text" id="postalcode" name="postalcode" style="width: 300px; padding: 5px; border-radius: 5px;" required><br>
+
+                <h3>General Questions</h3>
+
+                <label for="position" style="color:red">*What position are you applying for?</label><br />
+                <select id="position" name="position" style="width: 300px; padding: 5px; border-radius: 5px;" required>
+                    <option value="" disabled selected>Select a position</option>
+                    <option value="rideoperator">Ride Operator</option>
+                    <option value="hairstylist">Hair Stylist</option>
+                    <option value="administration">Administrator</option>
+                </select>
+                <br /><br />
+                <label for="prevemploy" style="color:red;border-radius: 5px;">* Have you ever been employed previously by Dream Aria?</label><br>
+                <input type="text" name="prevemploy" list="prevemploy" name="prevemploy" placeholder="Please Select an Option" style="width: 300px; padding: 5px; border-radius: 5px;" required><br><br>
+                <datalist name="prevemploy" id="prevemploy" style="border-radius: 5px;">
+                    <option>Yes</option>
+                    <option>No</option>
+                </datalist><br />
+
+                <label for="availability" style="color:red">* What is your Weekly Availability?</label><br>
+                <textarea id="availability" name="availability" rows="7" cols="50" style="border-radius: 5px;" required></textarea><br><br />
+
+
+                <label for="otherpos">
+                    If you are interested in other positions, please list <br />what other position(s) would you consider.
+                </label><br>
+                <textarea id="otherpos" name="otherpos" rows="7" cols="50" style="border-radius: 5px;"></textarea><br><br />
+                <label for="comments">Additional Questions/Comments/Information</label><br>
+                <textarea id="comments" name="comments" rows="7" cols="50" style="border-radius: 5px;"></textarea><br>
+
+                <br>
+                <div class="formButton" style="padding-left:10%">
+                    <input type="submit" value="Submit" class="btn btn-primary btn-lg" style="width: 150px; ">
+                </div>
+            </form>
+        </div>
+    </body>
+</div>

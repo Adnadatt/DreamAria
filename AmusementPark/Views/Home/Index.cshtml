@@ -1,0 +1,231 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+<head>
+    <script src="https://kit.fontawesome.com/f6a406c8ab.js" crossorigin="anonymous"></script>
+    <style>
+        .container {
+            position: relative;
+            text-align: center;
+            color: black;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .centered {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 120px;
+            font-family: Courier New, Courier;
+            color: lightyellow;
+        }
+
+        .logo {
+            width: 15%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .bg-opacity {
+            background-color: #707070;
+        }
+
+        .bg-music {
+            text-align: center;
+        }
+
+        .musicBox {
+            width: 30%;
+            height: auto;
+            overflow: hidden;
+            border-radius: 30px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.275);
+            transform: translate(120%, 0%);
+        }
+
+        audio::-webkit-media-controls-panel {
+            background-color: #FFB2B2;
+        }
+
+        .musicbtn {
+            background-color: transparent;
+            font-size: 78px;
+            border: none;
+            display: block;
+            padding: 10px 16px;
+            line-height: 1.3333333;
+            margin: 0 auto;
+            opacity: 0.3;
+            transition: all linear .2s;
+        }
+
+        div.gallery {
+            transform: translate(25%, 0%);
+            box-shadow: 2px 2px 12px grey;
+            border-radius: 10px;
+            background-color: white;
+            overflow: hidden;
+        }
+
+            div.gallery:hover {
+                border: 1px solid #777;
+            }
+
+            div.gallery img {
+                width: 100%;
+                height: auto;
+            }
+
+        div.desc {
+            padding-right: 30px;
+            padding-left: 30px;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .body-content {
+            padding: 0px !important;
+        }
+
+        .body {
+            padding-top: 60px !important;
+        }
+
+        .responsive {
+            padding: 1%;
+            float: left;
+            width: 28.99999%;
+        }
+
+        .clearfix:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .mapformat {
+            width: 75% !important;
+        }
+
+        .DAmap {
+            width: 100%;
+        }
+
+        .navbar {
+            padding-left: 12%;
+            padding-right: 12%;
+        }
+
+        .footer {
+            padding: 10px !important;
+        }
+    </style>
+</head>
+
+<body style=" width:100%;">
+
+    <div class="container" style="padding:0px !important">
+        <div class="bg-opacity">
+            <img src="~/pics/merrygoround.jpg" style="width: 100%; height: 576px; object-fit: cover; object-position: 50% 50%; margin: 0; padding: 0; opacity: 0.5; " />
+        </div>
+        <div class="centered"><img src="~/pics/DAlogoTransparent.png" style="width: 100%;" /></div><br />
+    </div>
+
+    <img src="~/pics/DreamAriaTicket.png" style="width: 55%;" />
+    <br />
+
+    @*music player*@
+    <div class="musicBox" style="left: 50%;">
+        <div class="bg-opacity">
+            <img src="~/pics/fairyland.png" style="object-fit: cover;  height: 250px;width:600px; z-index: 0; opacity: 0.7" />
+        </div>
+        <audio controls loop="" autoplay="" style="background-color: transparent; z-index: 1; transform: translate(-50%, -120%); position: absolute">
+            <source src="~/bgmusic/DreamAriaTheme.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    @*Code for the Interactive Map*@
+    <div style="padding-left: 10%; padding-right:10%; padding-top:2%">
+        <div class="jumbotron" style="border-radius: 10px; box-shadow: 2px 4px 12px #00000020; ">
+            <h1>Our Park At a Glance</h1>
+            <p style="font-size: 20px; color: #D81159; ">*clicking on the ferris wheel, administration building, or boutique will<br /> lead you to the open job positions for those fields*</p>
+            @*insert a picture of the map*@
+            <div class="DAmap">
+                <img src="~/pics/DAmap.png" style="width: 100%; height: 100%; object-fit: cover;" border="0" id="adjustedDAmap" usemap="#m_adjustedDAmap" alt="" /><map name="m_adjustedDAmap" id="m_adjustedDAmap">
+                    @*used Fireworks application to create "hotspots" to link specific sections of the map to other pages*@
+                    <area shape="poly" coords="334,405,320,421,295,432,223,451,213,457,214,481,227,489,403,489,416,476,414,454,405,446,388,431,380,415,360,411,334,405" style="width: 100%; height: 100%; object-fit: cover;" href="~/home/HairStylist" title="hairstylist" alt="hairstylist" />
+                    <area shape="poly" coords="384,322,351,338,347,358,315,373,317,402,329,405,459,406,465,384,464,362,425,339,413,330,384,322" style="width: 100%; height: 100%; object-fit: cover;" href="~/home/Administrator" title="admin" alt="admin" />
+                    <area shape="poly" coords="508,204,482,219,478,228,479,234,479,254,486,275,487,303,463,313,466,336,472,343,606,344,607,315,598,308,575,307,582,285,578,255,566,230,543,210,508,204" style="width: 100%; height: 100%; object-fit: cover;" href="~/home/RideOperator" title="ferriswheel" alt="ferriswheel" />
+                </map>
+            </div>
+
+            <br /><br />
+            <p class="lead">Get a preview of our map and its endless rides, attractions and games!</p>
+            <p><a href="/home/About" class="btn btn-primary btn-lg">More About Us &raquo;</a></p>
+        </div>
+    </div>
+
+
+    <br>
+    <div class="galleryformat">
+        <div class="responsive">
+            <a href="~/home/About" style="text-decoration: none; color: black">
+                <div class="gallery">
+
+                    <img src="~/pics/flyer.jpg" alt="flyer" height="400" />
+
+                    <div class="desc">
+                        <h2>Park Overview</h2>
+                        <p>
+                            At Dream Aria, we believe in creating magical memories for your little ones. Our amusement park is designed with a focus on providing entertainment for children of all ages, making it the spot for family outings. Come and explore our world of fun!
+                            about us, map, services, etc.
+                        </p>
+                        <p><a class="btn btn-default" href="~/home/About" style="background-color: #ff9999; color: white">Learn more &raquo;</a></p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="responsive">
+            <a href="~/home/Jobs" style="text-decoration: none; color: black">
+                <div class="gallery">
+
+                    <img src="~/pics/restaurantmanager.png" alt="manager" height="300" />
+
+                    <div class="desc">
+                        <h2>Now Hiring!</h2>
+                        <p>
+                            Dream Aria is more than just a world where dreams come true; it's a community of dedicated individuals who strive to promote the imaginative beauty in our children, the bright minds of our future. We are constantly looking for passionate employees who devote themselves to quality training and work. Join our team!
+                        </p>
+                        <p><a class="btn btn-default" href="/home/Jobs" style="background-color: #ff9999; color: white">Jobs &raquo;</a></p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="responsive">
+            <div class="gallery">
+                <img src="~/pics/rollercoaster.jpg" alt="flyer" height="400" />
+                <div class="desc">
+                    <h2>Get In Touch</h2>
+                    <p>
+
+                        Have questions or business inquiries?<br />
+                        We would love to help!<br />
+                        Send us a message and we’ll get back to you in 1-2 business days!<br /><br />
+                        <img src="~/pics/phoneicon.png" style="width:15px" /> 425.555.0100<br />
+                        <img src="~/pics/emailicon.png" style="width:20px" /> dreamaria@business.com<br /><br />
+
+                    </p>
+                    @*<p><a class="btn btn-default" href="~/home/Contact">Contact Us &raquo;</a></p>*@
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</body>

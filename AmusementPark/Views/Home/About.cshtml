@@ -1,0 +1,212 @@
+﻿@{
+    ViewBag.Title = "About";
+}
+
+<style>
+    .container {
+        position: relative;
+        text-align: center;
+        color: black;
+        width: 100%;
+    }
+
+    .centered {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 70px;
+        color: white;
+        text-shadow: 2px 2px 8px black;
+    }
+    .mission {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        right: 11%;
+        transform: translate(-50%, -50%);
+        font-size: 52px;
+        color: white;
+        text-shadow: 2px 2px 8px black;
+        background-color: #0A111F;
+        padding-left: 5%;
+        padding-right: 5%;
+        padding-bottom: 70px;
+        padding-top: 70px;
+        border-radius: 20px;
+    }
+    .missionsubtext {
+        font-size: 16px;
+        padding-top:20px;
+        padding-left: 13%;
+        padding-right: 13%;
+    }
+    .bg-opacity {
+        background-color: #707070;
+    }
+    * {
+        box-sizing: border-box;
+    }
+
+    .body-content {
+        padding: 0px !important;
+    }
+
+    .body {
+        padding-top: 60px !important;
+        
+    }
+
+    .responsive {
+        padding: 1%;
+        float: left;
+        width: 28.99999%;
+    }
+    .navbar {
+        padding-left: 12%;
+        padding-right: 12%;
+    }
+        div.gallery img {
+            width: 50%;
+            height: auto;
+        }
+
+    .foundercontainer {
+        position: relative;
+        z-index: 10;
+        height: 300px;
+    }
+    @*bios of the founders*@
+    div.desc {
+        padding-right: 30px;
+        padding-left: 30px;
+        padding-top: 30px;
+        padding-bottom: 10px;
+        position: absolute;
+        background-color: #FFF7EB;
+        border-radius: 20px;
+        transform: translate(13%, 65%);
+        z-index: -1;
+        box-shadow: 2px 2px 8px 1px #E1D8CA;
+    }
+    .founderpic {
+        position: absolute;
+        width: 18.99999%;
+        transform: translate(13%, 0%);
+        
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    .responsive {
+        padding: 1%;
+        float: left;
+        width: 28.99999%;
+    }
+
+    .clearfix:after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+
+    .galleryformat {
+        
+        padding-left: 25%;
+        
+    }
+
+    .story {
+        @*background-color: floralwhite;*@
+        text-align: center;
+        border-radius: 20px;
+        padding-top: 25px;
+        padding-bottom: 25px;
+        @*left: 50%;
+        right: 11%;*@
+    }
+</style>
+
+<body>
+    <div class="container" style="padding:0px !important">
+        <div class="bg-opacity">
+            <img src="~/pics/fairyland.png" style="width: 100%; height: 500px; object-fit: cover; object-position: 50% 50%; margin: 0; padding: 0; opacity: 0.8; " />
+        </div>
+        <div class="centered"><b>About Dream Aria</b></div>
+    </div>
+    <br /><br />
+
+    @*<div class="welcomeMsg" style="transform: translate(-10%)">
+            <img src="~/pics/highflyerremovebg.png" style="position: absolute; transform: translate(30%, -20%); width: 38%" />
+            <h1 style="font-size:52px; padding-bottom: 10px">Welcome to Dream Aria!</h1>
+            <h4 style="padding-left:35%; padding-right:35%; text-align: justify">
+                At Dream Aria, we believe in creating a lively atmosphere for everyone. Our amusement park is designed with a focus on providing entertainment for children of all ages, along with thrilling coasters for adults. Not only is it necessary for everyone to have time to destress and feel raw excitement, but it's also a great opportunity for your children to relish in unparalleled joy!
+            </h4>
+        </div>*@
+
+    <img src="~/pics/aboutUs.png" style="border-radius: 30px; box-shadow: 3px 3px 12px rgba(0, 0, 0, 0.25);"/>
+    <br /><br /><br />
+    <div class="container" style="padding:0px !important">
+        <div class="bg-opacity">
+            <img src="~/pics/rollercoasterabtus.jpg" style="width: 100%; height: 700px; object-fit: cover; object-position: 50% 50%; margin: 0; padding: 0; opacity: 0.8; " />
+        </div>
+        <div class="mission">
+            <b>- Our Mission -</b><br />
+            <div class="missionsubtext">
+                Dream Aria seeks to promote an unparalleled experience of creativity and imagination. Not only do we wish to bring joy into your visit at our park, but we hope to establish a lasting memory that will be cherished endlessly.
+            </div>
+        </div>
+    </div>
+    <br /><br /><br />
+    <div class="story">
+        <h1>Meet The Founders</h1>
+        <hr style="width: 70px; border-width: 3px;" />
+        <h4 style="padding-left: 30%; padding-right: 30%;">
+            The prestigious Yale graduates of the class of 2010—Sierra Smith and Jonas Winklemann—put forth their idea of creating a fun and safe haven for all children alike immediately after securing their bachelor degree in recreation and leisure studies. They were able to collaborate with infamous engineers from Las Vegas to establish a blueprint of what is now known as the "unparalleled land of pure bliss."
+
+        </h4>
+        <div class="foundercontainer">
+            <div class="galleryformat">
+                <div class="responsive">
+                    <div class="gallery">
+                        <div class="founderpic">
+                            <a target="_blank" href="~/home/flyer.jpg">
+                                <img src="~/pics/ceo.png" alt="CEO" />
+                            </a>
+                        </div>
+                        <div class="desc">
+                            <h2>Sienna Jones</h2>
+                            <p>
+                                Chief Executive Officer & Co-Founder
+                                <br />of Dream Aria
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="responsive">
+                    <div class="gallery">
+                        <div class="founderpic">
+                            <a target="_blank" href="~/home/Jobs" style="padding-left:12%">
+                                <img src="~/pics/president.png" alt="president" />
+                            </a>
+                        </div>
+                        <div class="desc">
+                            <h2>Jonas Winklemann</h2>
+                            <p>
+                                President & Co-Founder
+                                <br />of Dream Aria
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+    <br /><br /><br />
+
+    <div class="clearfix"></div>
+</body>

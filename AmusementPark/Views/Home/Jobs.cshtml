@@ -1,0 +1,178 @@
+﻿
+@{
+    ViewBag.Title = "Jobs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    <style>
+        .con {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ECEFF7;
+            border-radius: 30px;
+            margin-right: 5%;
+            margin-left: 5%;
+            box-shadow: 2px 2px 8px 1px grey;
+            overflow:hidden;
+        }
+
+        .body {
+            background-image: url('~/pics/colorfulFootprints.png'), url('~/pics/colorfulFootprints.png');
+            color: #002029 !important;
+            @*background-repeat: repeat-y, repeat-y;
+           background-position: left, right;*@
+        }
+        .text {
+            text-align: center;
+            padding-top: 20px;
+            line-height: 1.8;
+        }
+        .jobpics {
+            width: 100%;
+            height: auto;
+            object-fit: cover !important;
+        }
+        .footprints {
+            
+        }
+        img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+        
+
+    </style>
+}
+<body>
+    <div class="footprints">
+        <div class="text">
+            <h1 style="font-size: 70px; font-family: 'Times New Roman', Times, serif"><b>Job Applications</b></h1>
+            <h2 style="line-height:1.8">
+
+                <p><a href="~/home/ApplicationForm" class="btn btn-primary btn-lg">Join Us To Spread the Magic!</a></p>
+                <img src="~/pics/bannerppl.jpg" style="width: 99%; margin-right: 0 !important; margin-left: 0 !important;border-radius:10px;" /><br /><br />
+                Build your resume. Earn valuable experiences. Relish in opportunities.
+
+            </h2>
+
+            <h4 style="line-height:1.8">
+                Dream Aria is more than just a world where dreams come true; it's a <br />
+                community of dedicated individuals who strive to promote the imaginative <br />
+                beauty in our children, the bright minds of our future. We are constantly <br />
+                looking for passionate employees who devote themselves to quality training <br />
+                and work. Consider joining our team!
+            </h4>
+        </div>
+        <br />
+
+        
+        <br />
+
+        <div class="con">
+            <div class="image" style="width: 50%; object-fit:fill;">
+                <img src="~/pics/momanddaughteronride.jpg" />
+            </div>
+            <div class="text" style="padding-left:5%; padding-right:5%">
+                <h1>Our Story</h1>
+                <hr width="40px" height="2px" />
+                <h4 style="line-height: 1.8; width: 30em">
+                    Dream Aria, a realm of endless possibility. Nestled in the heart of Las Vegas, people from all over the world cannot deny the urge to experience for themselves the lively commotion that is our park. Established 2023, a team of architects and ambitious engineers came together to create a world filled with imagination and creativity. Thrill-seeking adults and children alike come together to relish in a day of joy and laughter!
+                </h4>
+            </div>
+        </div>
+        
+
+        <div class="text">
+            <h1>Job Benefits</h1>
+            <hr width="40px" height="2px" />
+
+            <table style="text-align: left; margin-left: 15%; font-size:20px">
+                <tr>
+                    <td style="width: 50px">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="4" stroke="green" class="w-6 h-6" width="30px">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                        </svg>
+                    </td>
+                    <td>
+                        <a style="color: #FF4949 "><b>SCHOLARSHIP</b></a> opportunities for our outstanding high school/college employees
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 50px">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="4" stroke="green" class="w-6 h-6" width="30px">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                        </svg>
+                    </td>
+                    <td>
+                        THREE passes for friends and family to visit for FREE any time of the year!
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="4" stroke="green" class="w-6 h-6" width="30px">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                        </svg>
+                    </td>
+                    <td>
+                        15% off discount on select food and drinks.
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="4" stroke="green" class="w-6 h-6" width="30px">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                        </svg>
+                    </td>
+                    <td>
+                        Employee-exclusive events/opportunities.
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="text">
+            <h1>Job Openings</h1>
+            <hr width="40px" height="2px" />
+        </div>
+
+        <table style="width:100%;text-align:center;">
+            <tr>
+                <td>
+                    <div class="jobpics">
+                        <a href="~/home/RideOperator">
+                            <img src="~/pics/girl.jpg" alt="flyer" width="350" height="350" style="object-fit: cover; border-radius: 10px;" />
+                        </a>
+                    </div>
+                </td>
+                <td>
+                    <div class="jobpics">
+                        <a href="~/home/Administrator">
+                            <img src="~/pics/admin.png" alt="flyer" width="350" height="350" style="object-fit: cover; border-radius: 10px;" />
+                        </a>
+                    </div>
+                </td>
+                <td>
+                    <div class="jobpics">
+                        <a href="~/home/HairStylist">
+                            <img src="~/pics/dressup.jpg" alt="flyer" width="350" height="350" style="object-fit: cover; border-radius: 10px;" />
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <h3 style="vertical-align: top;">Ride Operator</h3>
+                    <h4 style="padding-left: 7%; padding-right: 7%;">Learn to operate one of our wide selection of roller coasters! You will play a key role in transforming Dream Aria into a fantastical experience! Must be attentive, careful, and responsible.</h4>
+                </td>
+                <td>
+                    <h3>Administrator</h3>
+                    <h4 style="padding-left:6%; padding-right:6%">Bringing the theme park altogether requires great leadership and organization skills! Show encouragement to our dedicated community of employees and manage all aspects of our park.</h4>
+                </td>
+                <td>
+                    <h3>Hair Stylist</h3>
+                    <h4 style="padding-left:7%; padding-right:7%">Add temporary dye, glitter, and accessories to kids' hair as they immerse themselves into the roles of fairies and mermaids! Bring their dreams to life and smiles to their faces!</h4>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>

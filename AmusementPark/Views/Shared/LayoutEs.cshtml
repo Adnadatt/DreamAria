@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html>
+
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Aria</title>
+    <link rel="shortcut icon" type="image/png" href="~/pics/DAlogoTransparent.png" />
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    @*<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">*@
+    <style>
+        .languageBtns {
+            color: white;
+            float: right;
+        }
+        .btn-primary{
+            border-radius: 25px;
+        }
+    </style>
+</head>
+<body style="font-family: Georgia">
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="languageBtns">
+            <button class="btn-primary">English</button>
+            &nbsp;
+            <button class="btn-primary">Español</button>
+        </div>
+        <div class="container">
+            <div class="navbar-header">
+                <a href="~/home/Index"><img src="~/pics/DAlogoTransparent.png" width="55px"/></a>
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+            </div>
+            <div class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    @*<li>@Html.ActionLink("Home", "Home", "Home")</li>*@
+                    <li>@Html.ActionLink("About", "About", "Home")</li>
+                    <li>@Html.ActionLink("Job Openings", "Jobs", "Home")</li>
+                </ul>
+                @Html.Partial("_LoginPartial")
+            </div>
+        </div>
+    </div>
+    <div class="container body-content">
+        @RenderBody()
+        <hr style="width: 90%; border-top-color: darkgrey"/>
+        <footer>
+            @*<p style="float:right; padding-right: 20%">
+                <img src="~/pics/phoneicon.png" style="width:15px" /> 425.555.0100<br />
+                <img src="~/pics/emailicon.png" style="width:20px" /> dreamaria@business.com<br /><br />
+            </p>*@
+            <p style="text-align:center">&copy; @DateTime.Now.Year by Dream Aria, pictures from Unsplash and various free sources, music from Soundstripe</p>
+            
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
